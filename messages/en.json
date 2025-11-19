@@ -1,0 +1,184 @@
+{
+  "common": {
+    "home": "Home",
+    "shop": "Shop",
+    "about": "About",
+    "contact": "Contact",
+    "search": "Search",
+    "cart": "Cart",
+    "subscribe": "Subscribe",
+    "viewAll": "View All →"
+  },
+  "header": {
+    "title": "Vikky-doch"
+  },
+  "hero": {
+    "title": "Discover Your Style",
+    "description": "Curated collection of premium fashion pieces that reflect your unique personality. Shop the latest trends and timeless classics.",
+    "shopNow": "Shop Now",
+    "browseCollection": "Browse Collection"
+  },
+  "categories": {
+    "title": "Shop by Category",
+    "women": "Women's clothing",
+    "men": "Men's clothing",
+    "teenagers": "Teenagers",
+    "kids": "Kids' clothing",
+    "explore": "Explore collection"
+  },
+  "products": {
+    "featured": "Featured Products",
+    "addToCart": "Add to Cart",
+    "classicWhiteShirt": "Classic White Shirt",
+    "elegantDress": "Elegant Dress",
+    "denimJacket": "Denim Jacket",
+    "summerShorts": "Summer Shorts"
+  },
+  "productDetail": {
+    "backToShop": "← Back to Shop",
+    "description": "Description",
+    "details": "Details",
+    "selectSize": "Select Size",
+    "selectColor": "Select Color",
+    "quantity": "Quantity",
+    "inStock": "In Stock",
+    "outOfStock": "Out of Stock",
+    "sku": "SKU",
+    "category": "Category",
+    "material": "Material",
+    "care": "Care Instructions",
+    "shipping": "Shipping & Returns",
+    "freeShipping": "Free shipping on orders over $100",
+    "returns": "30-day return policy",
+    "relatedProducts": "You May Also Like",
+    "productNotFound": "Product Not Found",
+    "productNotFoundDescription": "The product you're looking for doesn't exist or has been removed.",
+    "sizes": {
+      "xs": "XS",
+      "s": "S",
+      "m": "M",
+      "l": "L",
+      "xl": "XL",
+      "xxl": "XXL"
+    },
+    "descriptionText": "Premium quality piece crafted with attention to detail. Perfect for any occasion, this item combines style and comfort seamlessly. Made from high-quality materials to ensure long-lasting wear.",
+    "materialText": "100% Premium Cotton",
+    "careText": "Machine wash cold. Tumble dry low. Do not bleach. Iron on low heat if needed."
+  },
+  "newsletter": {
+    "title": "Stay in Style",
+    "description": "Subscribe to our newsletter and get 10% off your first order. Be the first to know about new arrivals and exclusive offers.",
+    "placeholder": "Enter your email"
+  },
+  "footer": {
+    "description": "Your destination for premium fashion and style.",
+    "shop": "Shop",
+    "company": "Company",
+    "connect": "Connect",
+    "aboutUs": "About Us",
+    "shipping": "Shipping",
+    "returns": "Returns",
+    "copyright": "© 2024 Fashion Store. All rights reserved."
+  },
+  "cart": {
+    "title": "Shopping Cart",
+    "empty": "Your cart is empty",
+    "emptyDescription": "Add some items to your cart to get started",
+    "close": "Close cart",
+    "clear": "Clear Cart",
+    "checkout": "Checkout",
+    "total": "Total"
+  },
+  "shop": {
+    "title": "Shop",
+    "description": "Browse our complete collection of fashion items",
+    "allCategories": "All Categories",
+    "showing": "Showing",
+    "product": "product",
+    "products": "products",
+    "noProducts": "No products found",
+    "tryDifferentCategory": "Try selecting a different category"
+  },
+  "about": {
+    "title": "About Us",
+    "description": "Discover the story behind our passion for fashion and style",
+    "hero": {
+      "title": "Crafting Style, Defining Elegance",
+      "subtitle": "Since 2020"
+    },
+    "story": {
+      "title": "Our Story",
+      "paragraph1": "Founded in 2020, Fashion Store began with a simple vision: to make premium fashion accessible to everyone. What started as a small boutique has grown into a curated destination for style-conscious individuals seeking quality and elegance.",
+      "paragraph2": "We believe that fashion is more than just clothing—it's a form of self-expression. Every piece in our collection is carefully selected to ensure it meets our high standards of quality, design, and craftsmanship.",
+      "paragraph3": "Today, we serve thousands of customers worldwide, helping them discover their unique style and build wardrobes they love."
+    },
+    "mission": {
+      "title": "Our Mission",
+      "description": "To empower individuals through exceptional fashion, providing curated collections that inspire confidence and celebrate personal style."
+    },
+    "values": {
+      "title": "Our Values",
+      "quality": {
+        "title": "Quality First",
+        "description": "We use only select fabrics and sew each piece with special precision. Quality is not a parameter. It's our way of working."
+      },
+      "customer": {
+        "title": "Customer Focused",
+        "description": "Your satisfaction is our priority. We think about fit, proportions, details — so that each piece emphasizes natural beauty."
+      },
+      "sustainability": {
+        "title": "Things with Soul",
+        "description": "In every model there is warmth of hands and honesty of craftsmanship. We create clothes that are not just worn — they are felt."
+      },
+      "innovation": {
+        "title": "Individual Approach",
+        "description": "Every client is unique, and every piece is created with their wishes in mind. We listen, feel, and embody what is truly needed."
+      }
+    },
+    "team": {
+      "title": "Meet Our Team",
+      "description": "Passionate professionals dedicated to bringing you the best in fashion"
+    },
+    "cta": {
+      "title": "Ready to Discover Your Style?",
+      "description": "Explore our curated collection and find pieces that speak to you.",
+      "button": "Shop Collection"
+    }
+  },
+  "auth": {
+    "signIn": "Sign In",
+    "signUp": "Sign Up",
+    "signingIn": "Signing In...",
+    "signingUp": "Signing Up...",
+    "welcomeBack": "Welcome Back",
+    "createAccount": "Create Account",
+    "signInDescription": "Sign in to access your account and continue shopping",
+    "signUpDescription": "Create a new account to start your shopping journey",
+    "fields": {
+      "email": "Email",
+      "password": "Password",
+      "firstName": "First Name",
+      "lastName": "Last Name"
+    },
+    "placeholders": {
+      "email": "your@email.com",
+      "password": "Enter your password",
+      "firstName": "John",
+      "lastName": "Doe"
+    },
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
+    "passwordHint": "Password must be at least 8 characters",
+    "orContinueWith": "Or continue with",
+    "socialLoginComingSoon": "Social login coming soon",
+    "noAccount": "Don't have an account?",
+    "haveAccount": "Already have an account?",
+    "privacyNotice": "By continuing, you agree to our Terms of Service and Privacy Policy.",
+    "errors": {
+      "unknown": "An error occurred. Please try again.",
+      "passwordTooShort": "Password must be at least 8 characters",
+      "invalidCredentials": "Invalid email or password",
+      "emailExists": "This email is already registered"
+    }
+  }
+}

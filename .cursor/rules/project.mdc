@@ -1,0 +1,314 @@
+---
+alwaysApply: true
+---
+
+# Fashion E-commerce Shop - Cursor Rules
+
+## Project Overview
+
+Modern Next.js 16 fashion e-commerce application with i18n (English/Ukrainian), cart functionality, and professional design.
+
+## Tech Stack
+
+- **Framework**: Next.js 16 (App Router)
+- **Language**: TypeScript
+- **Styling**: Tailwind CSS v4
+- **Internationalization**: next-intl v4.5.3
+- **Icons**: Iconify (Fluent UI System Icons)
+- **State Management**: React Context API
+- **Package Manager**: npm
+
+## Code Style and Standards
+
+### TypeScript
+
+- Use strict TypeScript with proper type annotations
+- Prefer interfaces over types for object shapes
+- Use type aliases for unions and primitives
+- Always define prop types for components
+- Use `type` keyword for utility types
+
+### React/Next.js
+
+- Use functional components with TypeScript
+- Prefer Server Components by default (no "use client" unless needed)
+- Use "use client" only for:
+  - Components with useState, useEffect, useContext
+  - Components with event handlers
+  - Components using browser APIs
+- Use async Server Components for data fetching
+- Avoid useEffect when Server Components can be used
+
+### Component Structure
+
+```typescript
+// Server Component (default)
+interface Props {
+  param: string;
+}
+
+export default async function Component({ param }: Props) {
+  const data = await fetchData();
+  return <div>{data}</div>;
+}
+
+// Client Component (when needed)
+("use client");
+
+interface Props {
+  onClick: () => void;
+}
+
+export default function Component({ onClick }: Props) {
+  const [state, setState] = useState();
+  return <button onClick={onClick}>Click</button>;
+}
+```
+
+## Project Architecture
+
+### Folder Structure
+
+```
+app/[locale]/           # Internationalized routes
+components/
+  ├── ui/              # Reusable UI primitives (Button, Input, Form)
+  ├── cart/            # Cart-related components (Cart, CartIcon, CartItem, AddToCartButton)
+  ├── layout/          # Layout components (Header, LanguageSwitcher)
+  └── icons/           # Icon system (Fluent UI icons)
+contexts/              # React Context providers
+types/
+  ├── ui/              # UI component types
+  ├── product/         # Product and category types
+  ├── cart/            # Cart types
+  ├── i18n/            # i18n types
+  └── common/          # Common utility types
+messages/              # Translation files (en.json, uk.json)
+```
+
+### Import Conventions
+
+```typescript
+// ✅ Correct - Use barrel exports
+import { Button, Input, Form } from "@/components/ui";
+import { Cart, CartIcon } from "@/components/cart";
+import { Header } from "@/components/layout";
+import { SearchIcon, ShoppingBagIcon } from "@/components/icons";
+
+// ❌ Avoid - Direct imports
+import Button from "@/components/ui/Button";
+import CartIcon from "@/components/cart/CartIcon";
+```
+
+### Component Organization Rules
+
+#### UI Components (`components/ui/`)
+
+- Pure, reusable UI primitives
+- No business logic
+- Should work independently
+- Examples: Button, Input, Form, Select, Modal
+
+#### Cart Components (`components/cart/`)
+
+- Cart-specific functionality
+- Can use CartContext
+- Examples: Cart, CartIcon, CartItem, AddToCartButton
+
+#### Layout Components (`components/layout/`)
+
+- Page structure components
+- Navigation, headers, footers
+- Examples: Header, Footer, Sidebar, LanguageSwitcher
+
+#### Icons (`components/icons/`)
+
+- Icon wrapper components
+- Use Iconify with Fluent UI System Icons
+- Pattern: `fluent:{icon-name}-{size}-{variant}`
+- Sizes: 16, 20, 24, 28, 32, 48
+- Variants: filled, regular
+
+## Styling Guidelines
+
+### Tailwind CSS
+
+- Use Tailwind CSS v4 syntax
+- Use utility classes, avoid @apply
+- Use custom colors from theme:
+  - `vd-bg`: Background (#F8F4F2)
+  - `vd-soft`: Soft accent (#EFDCD7)
+  - `vd-text`: Primary text (#3B2B2F)
+  - `vd-muted`: Muted text (#7E5E5A)
+  - `vd-accent`: Accent color (#B26C63)
+  - `vd-accent-light`: Light accent (#D9A79F)
+  - `vd-border`: Border color (#D9C0B7)
+
+### Class Naming Patterns
+
+```typescript
+// Use cn() helper for conditional classes
+import { cn } from "@/lib/utils";
+
+<div
+  className={cn("base-classes", condition && "conditional-classes", className)}
+/>;
+```
+
+### Design System
+
+- **Typography**: Playfair Display (headings), Poppins (body)
+- **Spacing**: Use consistent gaps (gap-4, gap-6, gap-8, gap-12)
+- **Border Radius**: rounded-lg (default), rounded-xl (cards)
+- **Shadows**: shadow-vd-soft for subtle elevation
+- **Transitions**: transition-colors, transition-all duration-300
+
+## Internationalization (i18n)
+
+### Using Translations
+
+```typescript
+// Server Components
+import { getTranslations } from "next-intl/server";
+
+export default async function Page() {
+  const t = await getTranslations();
+  return <h1>{t("page.title")}</h1>;
+}
+
+// Client Components
+import { useTranslations } from "next-intl";
+
+export default function Component() {
+  const t = useTranslations();
+  return <button>{t("common.submit")}</button>;
+}
+```
+
+### Translation File Structure
+
+- Group by domain: `common`, `header`, `footer`, `products`, `cart`, etc.
+- Use nested objects for organization
+- Keep keys descriptive and consistent
+
+### Locale Types
+
+```typescript
+// Use Locale enum for type safety
+import { Locale } from "@/types/i18n";
+
+const locale = Locale.EN; // "en"
+const locale = Locale.UK; // "uk"
+```
+
+## State Management
+
+### Context API Pattern
+
+```typescript
+// Provider
+"use client";
+
+interface ContextType {
+  state: State;
+  actions: () => void;
+}
+
+const Context = createContext<ContextType | undefined>(undefined);
+
+export function Provider({ children }: { children: React.ReactNode }) {
+  const [state, setState] = useState<State>(initialState);
+  return (
+    <Context.Provider value={{ state, actions }}>{children}</Context.Provider>
+  );
+}
+
+export function useCustomContext() {
+  const context = useContext(Context);
+  if (!context)
+    throw new Error("useCustomContext must be used within Provider");
+  return context;
+}
+```
+
+## Best Practices
+
+### Performance
+
+- Use Server Components by default
+- Implement dynamic imports for heavy components
+- Optimize images (WebP, lazy loading)
+- Minimize "use client" boundaries
+- Use React.memo() only when needed
+
+### Type Safety
+
+- Always define prop interfaces
+- Use TypeScript strict mode
+- Avoid `any` type
+- Use type guards for runtime checks
+- Export types from domain-specific folders
+
+### Error Handling
+
+- Use early returns for validation
+- Implement proper error boundaries
+- Add try-catch for async operations
+- Provide user-friendly error messages
+
+### Accessibility
+
+- Use semantic HTML elements
+- Add ARIA labels where needed
+- Ensure keyboard navigation works
+- Test with screen readers
+- Maintain proper heading hierarchy
+
+### Code Organization
+
+- One component per file
+- Group related functionality
+- Keep components small and focused
+- Extract reusable logic to hooks
+- Use barrel exports (index.ts) for clean imports
+
+## Testing (Future)
+
+- Unit tests: Jest + React Testing Library
+- E2E tests: Playwright
+- Test user interactions, not implementation details
+- Aim for high coverage on critical paths
+
+## Common Patterns
+
+### Product Card
+
+```typescript
+<div className="group cursor-pointer bg-white/80 backdrop-blur-sm rounded-lg border border-vd-border/20 hover:border-vd-accent/30 transition-all overflow-hidden">
+  <div className="aspect-3/4 bg-linear-to-br from-vd-soft/50 to-vd-soft">
+    {/* Image */}
+  </div>
+  <div className="p-4">{/* Content */}</div>
+</div>
+```
+
+### Button Usage
+
+```typescript
+import { Button } from "@/components/ui";
+
+<Button variant="primary">Primary Action</Button>
+<Button variant="secondary">Secondary Action</Button>
+<Button variant="small">Small Button</Button>
+<Button variant="icon"><SearchIcon size={20} /></Button>
+```
+
+### Icon Usage
+
+```typescript
+import { SearchIcon, ShoppingBagIcon, AddIcon } from "@/components/icons";
+
+<SearchIcon size={20} variant="regular" />
+<ShoppingBagIcon size={24} variant="filled" />
+<AddIcon size={18} />
+```
