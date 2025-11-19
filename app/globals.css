@@ -10,20 +10,21 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-  
-  --color-vd-bg: #F8F4F2;
-  --color-vd-soft: #EFDCD7;
-  --color-vd-text: #3B2B2F;
-  --color-vd-muted: #7E5E5A;
-  --color-vd-accent: #B26C63;
-  --color-vd-accent-light: #D9A79F;
-  --color-vd-border: #D9C0B7;
-  --color-white: #FFFFFF;
-  
+
+  --color-vd-bg: #f8f4f2;
+  --color-vd-soft: #efdcd7;
+  --color-vd-text: #3b2b2f;
+  --color-vd-muted: #7e5e5a;
+  --color-vd-accent: #b26c63;
+  --color-vd-accent-light: #d9a79f;
+  --color-vd-border: #d9c0b7;
+  --color-white: #ffffff;
+
   --font-heading: var(--font-heading);
   --font-body: var(--font-body);
-  
-  --shadow-vd-soft: 0 8px 20px rgba(0,0,0,0.08);
+  --font-logo: var(--font-logo);
+
+  --shadow-vd-soft: 0 8px 20px rgba(0, 0, 0, 0.08);
 }
 
 @media (prefers-color-scheme: dark) {
